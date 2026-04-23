@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brain-tumor-classification"
+version = "0.1.0"
+description = "Brain tumor MRI slice classification with Grad-CAM visualization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "kaggle>=1.6",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "torch>=2.2",
+  "torchvision>=0.17",
+  "tqdm>=4.66",
+]
+
+[project.scripts]
+brain-tumor-download-data = "brain_tumor_classifier.download:main"
+brain-tumor-train = "brain_tumor_classifier.train:main"
+brain-tumor-evaluate = "brain_tumor_classifier.evaluate:main"
+brain-tumor-predict = "brain_tumor_classifier.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
